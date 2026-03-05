@@ -1,0 +1,4 @@
+- [x] Fix the 'desc' in experience to be an array
+- [ ] Uncomment the '.dot' CSS to show timeline dots
+- [ ] Update TimelineItem to display the subtitle
+- [x] Remove the unused 'useMemo' import

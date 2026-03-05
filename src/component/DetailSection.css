@@ -1,0 +1,116 @@
+/* DetailSection card styles to match screenshot */
+:root {
+  /* theme tokens only - no layout properties here */
+  --ds-bg: #1e1e1f;
+  --ds-elev-1: #222224;
+  --ds-elev-2: #2a2a2d;
+  --ds-text: #e8e8eb;
+  --ds-muted: #a5a6aa;
+  --ds-accent: #3a3a3d;
+  --ds-chip-bg: #3b3b3f;
+  --ds-icon-bg: #2a2a2d;
+  --ds-divider: #3d3e41;
+  --shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Responsive container: fluid width with clamps for consistent scaling */
+.ds-card {
+  width: min(100%, 300px);
+  background: linear-gradient(180deg, var(--ds-elev-1), var(--ds-bg));
+  border-radius: clamp(18px, 3vw, 28px);
+  padding: clamp(18px, 4vw, 28px) clamp(16px, 4vw, 26px) clamp(16px, 3vw, 24px);
+  color: var(--ds-text);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2.5vw, 14px);
+  text-align: left;
+  margin-inline: auto;
+}
+
+.ds-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: clamp(14px, 3.5vw, 22px);
+  background: #2c2c30;
+  display: grid;
+  place-items: center;
+  font-size: clamp(36px, 9vw, 48px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 18px rgba(0,0,0,0.35);
+}
+.ds-avatar img{
+  size: 100px;
+  border-radius: 10%;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 18px rgba(0,0,0,0.35);
+  
+}
+
+.ds-name {
+  margin: 8px px 0;
+  font-size: clamp(22px, 5.5vw, 28px);
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ds-badge {
+  display: inline-block;
+  padding: clamp(4px, 1vw, 6px) clamp(10px, 2vw, 12px);
+  background: var(--ds-chip-bg);
+  color: var(--ds-text);
+  border-radius: 12px;
+  font-size: clamp(11px, 2.8vw, 13px);
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.ds-divider {
+  width: 100%;
+  height: 1px;
+  border: none;
+  background: var(--ds-divider);
+  margin: clamp(12px, 3vw, 16px) 0 4px;
+}
+
+.ds-info-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2.8vw, 16px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ds-info-item {
+  display: grid;
+  grid-template-columns: clamp(40px, 10vw, 48px) 1fr;
+  gap: clamp(10px, 2.5vw, 14px);
+  align-items: center;
+}
+
+.ds-icon {
+  width: clamp(40px, 10vw, 48px);
+  height: clamp(40px, 10vw, 48px);
+  border-radius: clamp(10px, 2.6vw, 14px);
+  background: var(--ds-icon-bg);
+  display: grid;
+  place-items: center;
+  color: #f0c86e; /* warm accent similar to screenshot */
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.ds-text { display: flex; flex-direction: column; }
+.ds-label { color: var(--ds-muted); font-size: clamp(11px, 2.7vw, 12px); letter-spacing: 0.08em; text-transform: uppercase; }
+.ds-value { color: var(--ds-text); font-size: clamp(14px, 3.2vw, 16px); margin-top: 4px; word-break: break-word; }
+
+/* Larger screens: let the card sit to the left when used in a grid layout */
+@media (min-width: 768px) {
+  .ds-card { align-items: flex-start; text-align: left; }
+}
+
+/* Very small devices adjustments */
+@media (max-width: 360px) {
+  .ds-badge { border-radius: 10px; }
+}

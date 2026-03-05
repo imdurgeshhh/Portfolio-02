@@ -1,0 +1,36 @@
+/* App layout styles */
+:root {
+  --layout-max: 1200px;
+  --layout-gap: clamp(16px, 2.5vw, 24px);
+}
+
+#root {
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px);
+}
+
+.layout {
+  display: flex;
+  flex-direction: column; /* stack on mobile by default */
+  gap: 32px;
+  align-items: stretch;
+}
+
+.layout-col {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Make the profile section flex to fill remaining width on desktop */
+.layout-col--details { flex: 0 1 320px; position: sticky; top: 0; }
+.layout-col--profile { flex: 1 1 0; min-width: 0; }
+
+/* Desktop and large screens: side by side */
+@media (min-width: 900px) {
+  .layout { flex-direction: row; align-items: flex-start; gap: clamp(24px, 4vw, 48px); }
+}
+
+/* Optional: ensure tabs stick with the profile content */
+.ps-tabs { position: sticky; top: 0; z-index: 1; }
